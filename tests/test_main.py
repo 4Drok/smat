@@ -34,13 +34,13 @@ def test_riesgo_peligro():
     assert response.json()["estado"] == "PELIGRO"
 
 def test_estacion_no_encontrada():
-    # El mensaje debe ser idéntico al detail de la HTTPException en main.py
+    # El mensaje debe ser identico al detail de la HTTPException en main.py
     response = client.get("/estaciones/999/riesgo")
     assert response.status_code == 404
     assert response.json()["detail"] == "Estación no encontrada"
 
 def test_historial_y_promedio():
-    # Registro de estación 20
+    # Registro de estacion 20
     client.post("/estaciones/", json={"id": 20, "nombre": "Volcán Sabancaya", "ubicacion": "La Oroya"})
 
     # Registro de 3 lecturas: Promedio esperado = 20.0
@@ -67,9 +67,9 @@ def test_dashboard_stats():
     data = response.json()
 
     assert response.status_code == 200
-    # Verificación de infraestructura y flujo de datos
+    # Verificacion de infraestructura y flujo de datos
     assert data["resumen_ejecutivo"]["infraestructura_activa"] >= 1 
     assert data["resumen_ejecutivo"]["flujo_datos_total"] >= 2
-    # Verificación del punto crítico máximo [cite: 67]
+    # Verificacion del punto crítico máximo [cite: 67]
     assert data["resumen_ejecutivo"]["punto_critico_maximo"]["valor"] == 30.0
     assert data["resumen_ejecutivo"]["punto_critico_maximo"]["estacion"] == "Volcán Sabancaya"
