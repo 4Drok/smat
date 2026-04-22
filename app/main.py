@@ -75,7 +75,7 @@ def stats_ejecutivo(db: Session = Depends(get_db)):
     return crud.obtener_reporte_stats(db)
 
 
-# Endpoint: Creación de Estaciones
+# Endpoint  Creación de Estaciones
 @app.post("/estaciones/", status_code=201, tags=["Gestión de Infraestructura"], 
           summary="Registrar una nueva estación", 
           description="Inserta una estación física en la base de datos relacional.") 
@@ -87,7 +87,7 @@ def crear_estacion(estacion: EstacionCreate, db: Session = Depends(get_db)):
     return {"msj": "Estación guardada", "data": nueva_estacion}
 
 
-#Endpoint: Registro de Lecturas (IoT)
+#Endpoint  Registro de Lecturas (IoT)
 @app.post("/lecturas/", status_code=201, tags=["Telemetría de Sensores"], 
           summary="Recibir datos de telemetría", 
           description="Recibe el valor de un sensor y lo vincula a una estación.") 
@@ -100,7 +100,7 @@ def registrar_lectura(lectura: LecturaCreate, db: Session = Depends(get_db)):
     db.add(nueva_lectura)
     db.commit()
     return {"status": "Lectura guardada"}
-#Endpoint: Cálculo de Riesgo
+#Endpoint  Cálculo de Riesgo
 
 @app.get("/estaciones/{id}/riesgo", tags=["Análisis de Riesgo"], 
           summary="Evaluar nivel de peligro actual", 
@@ -132,7 +132,7 @@ def obtener_riesgo(id: int, db: Session = Depends(get_db)):
     }
 
 
-# --- NUEVOS ENDPOINTS Reto: Documentación de Endpoints Avanzados ---
+#                                                     --- NUEVOS ENDPOINTS Reto: Documentación de Endpoints Avanzados ---
 
 @app.get("/estaciones/{id}/historial", tags=["Reportes Históricos"], 
           summary="Obtener historial de lecturas", 
@@ -171,4 +171,4 @@ def reportes_criticos(umbral: float = 0.7, db: Session = Depends(get_db)):
           description="Muestra una vista general de la infraestructura y el flujo de datos actual.") 
 
 def obtener_stats(db: Session = Depends(get_db)):
-    return crud.obtener_reporte_stats(db) # Verifica que el nombre coincida
+    return crud.obtener_reporte_stats(db) 

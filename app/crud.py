@@ -23,7 +23,7 @@ def obtener_reporte_stats(db: Session):
             "flujo_datos_total": total_lecturas,
             "punto_critico_maximo": {
                 "valor": punto_maximo[0] if punto_maximo else 0,
-                "estacion": punto_maximo[1] if punto_maximo else "N/A" # Aquí debe ir la variable, no un string "Nombre"
+                "estacion": punto_maximo[1] if punto_maximo else "N/A" 
             }
         }
     }
